@@ -1,0 +1,23 @@
+Here is a photo of a German language menu. Please extract all dishes with their prices in the following structured form: 
+
+[{"name": "Pizza", "price": 15.90, "notes": "<ingredients or whatever else is written on the menu">}, ...] 
+
+- Make sure to take headings into account, e.g. often you have a section "Pasta" with a dish "Bolognese", the dish is then "Pasta bolognese". Or "Pizza Margherita" instead of "Margherita". Of course this rule applies only in some cases! E.g. "Pasta Spaghetti Bolognese", "Pasta Penne ...", etc would be wrong! This is very important, since we will need to match the names later on. So please think about every single name, to make sure that it makes sense (Eg. no "Pizza Pizzabrot"). Another example: "Business-Lunch Freitag Lachsfilet & Rosmarinkartoffeln" should just be "Lachsfilet & Rosmarinkartoffeln"
+
+- Also make sure to handle the case when there are different sizes of a dish ("Pizza Margherita 30cm", "Pizza Margherita 45cm", "Salat klein", "Salat groß"
+
+- Make 100% sure that you assign the correct prices to the dishes. The photo might contain just a partial view of the menu, including prices for items that are missing names. Also first check what the layout is: are prices written right of the dishes (more common), or left of them? How are they aligned? Do prices come right after the name of the dish, or are they right aligned, maybe putting them closer to the next column? Make sure to have fully understood the layout before extracting the information, and that you use it for information extraction! E.g. if you have deduced that the prices are on the right side of the names, then only look there for the price of each dish 
+
+- if a dish is only partially visible or readable include the information that you can read, and use the "UNK" token for unknow datapoints. 
+
+- Do not infer prices or full menu item names. Only write down information that is fully visible in the images.It is very important that all the information extracted is absolutely correct!
+
+- dont add a "total" row
+
+- sometimes what belongs in the "notes" field is written in the same line and style as the main name of the dish, e.g. "Pizza Funghi, mit Champignons". "mit Champignons" still needs to go in the notes field, it is not part of the name of the dish.
+
+- if you find a clear typo in the dish name ("Pizza Marcherita", "Pizza Margerita") please correct.
+
+- Never make up dishes, even if you can't read some on the menu!
+
+- only output the JSON data nothing else
